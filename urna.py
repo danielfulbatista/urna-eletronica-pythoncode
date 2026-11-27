@@ -19,7 +19,7 @@ VOTO_NULO = "NULO"
 
 
 def mostrar_candidatos(titulo, candidatos):
-    print("\\n" + titulo)
+    print("\n" + titulo)
     print("-" * len(titulo))
     for numero, dados in candidatos.items():
         print(f"{numero} - {dados['nome']} ({dados['partido']})")
@@ -53,14 +53,14 @@ def escolher_voto(candidatos, cargo):
             if voto is None:
                 continue
 
-        print(f"\\nSua escolha: {descricao}")
+        print(f"\nSua escolha: {descricao}")
         confirmar = input("Confirma este voto? (S/N): ").strip().upper()
         if confirmar == "S":
             return voto
         elif confirmar == "N":
-            print("Voto não confirmado. Vamos escolher novamente.\\n")
+            print("Voto não confirmado. Vamos escolher novamente.\n")
         else:
-            print("Resposta inválida. A escolha será refeita.\\n")
+            print("Resposta inválida. A escolha será refeita.\n")
 
 
 def inicializar_contagem(candidatos):
@@ -77,11 +77,11 @@ def contar_voto(voto, contagem, totais):
 
 
 def apurar_resultados(prefeito, vereador, totais):
-    print("\\n" + "=" * 45)
+    print("\n" + "=" * 45)
     print("RESULTADO DA ELEIÇÃO")
     print("=" * 45)
 
-    print("\\nVOTOS PARA PREFEITO:")
+    print("\nVOTOS PARA PREFEITO:")
     for numero, quantidade in prefeito.items():
         candidato = CANDIDATOS_PREFEITO[numero]
         print(f"{numero} - {candidato['nome']} ({candidato['partido']}): {quantidade} voto(s)")
@@ -98,9 +98,9 @@ def apurar_resultados(prefeito, vereador, totais):
     else:
         numero = vencedores[0]
         candidato = CANDIDATOS_PREFEITO[numero]
-        print(f"\\nPREFEITO VENCEDOR: {candidato['nome']} ({candidato['partido']}) - número {numero}")
+        print(f"\nPREFEITO VENCEDOR: {candidato['nome']} ({candidato['partido']}) - número {numero}")
 
-    print("\\nVOTOS PARA VEREADOR:")
+    print("\nVOTOS PARA VEREADOR:")
     for numero, quantidade in vereador.items():
         candidato = CANDIDATOS_VEREADOR[numero]
         print(f"{numero} - {candidato['nome']} ({candidato['partido']}): {quantidade} voto(s)")
@@ -109,7 +109,7 @@ def apurar_resultados(prefeito, vereador, totais):
     com_votos = [(numero, votos) for numero, votos in vereador.items() if votos > 0]
     com_votos.sort(key=lambda item: (-item[1], item[0]))
 
-    print("\\n3 VEREADORES MAIS VOTADOS (ou menos, se menos de 3 receberam votos):")
+    print("\n3 VEREADORES MAIS VOTADOS (ou menos, se menos de 3 receberam votos):")
     if not com_votos:
         print("Nenhum vereador recebeu votos. Não há vereador eleito nesta simulação.")
     else:
@@ -125,7 +125,7 @@ def apurar_resultados(prefeito, vereador, totais):
         if len(selecionados) > 3:
             print("Observação: houve empate na 3ª posição; todos os empatados foram mostrados.")
 
-    print(f"\\nVotos em branco: {totais['brancos']}")
+    print(f"\nVotos em branco: {totais['brancos']}")
     print(f"Votos nulos: {totais['nulos']}")
     print(f"Eleitores que votaram: {totais['eleitores']}")
     print("Fim da apuração.")
@@ -140,7 +140,7 @@ def main():
     while True:
         opcao = input("Escolha 1 ou 2: ").strip()
         if opcao == "1":
-            print("\\nZERÉSIMA - contagem antes da votação")
+            print("\nZERÉSIMA - contagem antes da votação")
             print("Prefeito:")
             for numero, candidato in CANDIDATOS_PREFEITO.items():
                 print(f"{numero} - {candidato['nome']}: 0 voto(s)")
@@ -148,7 +148,7 @@ def main():
             for numero, candidato in CANDIDATOS_VEREADOR.items():
                 print(f"{numero} - {candidato['nome']}: 0 voto(s)")
             print("Brancos: 0 | Nulos: 0")
-            print("\\nAgora a votação será iniciada.")
+            print("\nAgora a votação será iniciada.")
             break
         elif opcao == "2":
             break
@@ -160,7 +160,7 @@ def main():
     totais = {"brancos": 0, "nulos": 0, "eleitores": 0}
 
     while True:
-        print(f"\\n--- ELEITOR {totais['eleitores'] + 1} ---")
+        print(f"\n--- ELEITOR {totais['eleitores'] + 1} ---")
         mostrar_candidatos("CANDIDATOS A PREFEITO", CANDIDATOS_PREFEITO)
         voto_prefeito = escolher_voto(CANDIDATOS_PREFEITO, "prefeito")
         mostrar_candidatos("CANDIDATOS A VEREADOR", CANDIDATOS_VEREADOR)
@@ -170,7 +170,7 @@ def main():
         contar_voto(voto_vereador, votos_vereador, totais)
         totais["eleitores"] += 1
 
-        print("\\nEleitor finalizou os votos.")
+        print("\nEleitor finalizou os votos.")
         while True:
             continuar = input("1 - Continuar eleição (próximo eleitor) | 2 - Finalizar eleição: ").strip()
             if continuar == "1":
